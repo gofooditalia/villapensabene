@@ -282,8 +282,12 @@ export const siteConfig: SiteConfig = {
     specialHours: [
       { id: "2026-10-12", validFrom: "2026-10-12", validThrough: "2026-10-12", opens: "16:00", closes: "00:00" },
       { id: "2026-10-13", validFrom: "2026-10-13", validThrough: "2026-10-13", opens: "00:00", closes: "00:00" },
+      { id: "2026-12-07", validFrom: "2026-12-07", validThrough: "2026-12-07", opens: "16:00", closes: "00:00" },
       { id: "2026-12-08", validFrom: "2026-12-08", validThrough: "2026-12-08", opens: "13:00", closes: "00:00" },
+      { id: "2026-12-14", validFrom: "2026-12-14", validThrough: "2026-12-14", opens: "16:00", closes: "00:00" },
+      { id: "2026-12-21", validFrom: "2026-12-21", validThrough: "2026-12-21", opens: "16:00", closes: "00:00" },
       { id: "2026-12-25", validFrom: "2026-12-25", validThrough: "2026-12-25", opens: "13:00", closes: "00:00" },
+      { id: "2026-12-28", validFrom: "2026-12-28", validThrough: "2026-12-28", opens: "16:00", closes: "00:00" },
     ],
     notices: [
       {
@@ -306,6 +310,13 @@ export const siteConfig: SiteConfig = {
         message:
           "Il giorno di Natale siamo APERTI a pranzo e a cena. A pranzo il Menu di Natale: Menu di Pesce 55€ · Menu di Carne 50€, bevande incluse · Menu Bambini 25€ con area giochi custodita. Prenota il tuo tavolo!",
         until: "2026-12-25T15:00:00+01:00",
+      },
+      {
+        id: "2026-12-lunedi-aperti",
+        title: "A dicembre aperti anche il lunedì 🎄",
+        message:
+          "Per tutto il mese di dicembre siamo APERTI anche il lunedì a cena: lunedì 7, 14, 21 e 28 dicembre. Prenota il tuo tavolo!",
+        until: "2026-12-29T00:00:00+01:00",
       },
     ],
   },
