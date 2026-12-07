@@ -1,6 +1,7 @@
 import { Facebook, Instagram, Mail, Phone, MapPin, Clock } from "lucide-react"
 import Image from "next/image"
 import { siteConfig } from "@/data/site.config"
+import { CookiePreferencesButton } from "@/components/cookie-consent"
 
 export function Footer() {
   const { business, menu, hours } = siteConfig
@@ -130,6 +131,15 @@ export function Footer() {
           <div className="text-center">
             <p>© 2026 {business.name}. Tutti i diritti riservati.</p>
             <p className="mt-1 text-xs opacity-70">P.IVA {business.vatNumber}</p>
+            <p className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
+              <a href="/privacy" className="hover:text-gold hover:underline transition-all">
+                Privacy e cookie
+              </a>
+              <a href="/termini" className="hover:text-gold hover:underline transition-all">
+                Termini
+              </a>
+              <CookiePreferencesButton className="hover:text-gold hover:underline transition-all" />
+            </p>
           </div>
         </div>
 

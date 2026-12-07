@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { MapPin, Phone, Clock, Mail } from "lucide-react"
 import { siteConfig } from "@/data/site.config"
 import { isFestivityVisible, isPromoActive } from "@/lib/site-helpers"
+import { trackMetaEvent } from "@/lib/meta-pixel"
 
 const DEFAULT_TIMES = ["19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30", "23:00"]
 
@@ -97,6 +98,11 @@ Allergie/Note: ${message || "Nessuna segnalazione"}`
 
     const encodedMessage = encodeURIComponent(whatsappMessage)
     const whatsappUrl = `https://wa.me/${siteConfig.business.whatsappNumber}?text=${encodedMessage}`
+
+    // Evento per le campagne Meta (solo se il visitatore ha accettato i
+    // cookie). Conta chi invia il modulo e apre WhatsApp, non chi poi manda
+    // davvero il messaggio. A Meta va solo la formula scelta, mai nome o telefono.
+    trackMetaEvent("Lead", { content_name: event || "Prenotazione tavolo" })
 
     window.open(whatsappUrl, "_blank")
   }

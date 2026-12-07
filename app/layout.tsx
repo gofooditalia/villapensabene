@@ -4,6 +4,7 @@ import { Geist, Playfair_Display } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import { siteConfig } from "@/data/site.config"
+import { CookieConsent } from "@/components/cookie-consent"
 
 const _geist = Geist({ subsets: ["latin"] })
 const _playfair = Playfair_Display({ subsets: ["latin"] })
@@ -189,6 +190,8 @@ export default function RootLayout({
           />
         )}
         {children}
+        {/* Banner cookie: carica il Pixel di Meta solo dopo "Accetta" */}
+        <CookieConsent />
         <Analytics />
       </body>
     </html>
