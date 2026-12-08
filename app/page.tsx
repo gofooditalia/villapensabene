@@ -7,6 +7,7 @@ import { GallerySection } from "@/components/gallery-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
 import { AvvisoOrari } from "@/components/avviso-orari"
+import { AuguriSchermo } from "@/components/auguri-schermo"
 
 export default function Page() {
   return (
@@ -20,6 +21,7 @@ export default function Page() {
       <ContactSection />
       <Footer />
       <AvvisoOrari />
+      <AuguriSchermo />
     </main>
   )
 }

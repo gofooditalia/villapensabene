@@ -131,6 +131,13 @@ layout o logica.
      `hours.specialHours` e `hours.notices`.
    - Gli addobbi natalizi del sito (neve, richiamo nella testata) si spengono
      da soli a `festivities.decorUntil`; `decorActive: false` li spegne subito.
+   - **Auguri a tutto schermo** (locandina che si apre sulla home il giorno
+     della festa): `festivities.greetings`, una voce per locandina con
+     `imageDesktop` (quadrata), `imageMobile` (9:16), `alt` (il testo della
+     locandina), `from`/`until` (ISO con offset Roma: sparisce da sola dopo
+     `until`). Le immagini devono già esistere in `public/auguri/`: se il
+     cliente chiede auguri nuovi e l'immagine non c'è, serve un intervento
+     umano. Per toglierli prima del tempo: `active: false`.
 5. **Nuovo piatto, nuovo prezzo, nuova voce di menu**: modifica
    `menu.categories` direttamente. Il prezzo resta una stringa già formattata
    (es. `"€9.50"`, `"€5.00/etto"`, `"€20.00/€32.00"` per un range) — rispetta

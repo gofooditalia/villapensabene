@@ -221,6 +221,23 @@ export interface Festivities {
   decorUntil: string // ISO datetime con offset Roma
   active: boolean
   items: Festivity[]
+  // Auguri a tutto schermo all'apertura del sito (vedi Greeting).
+  greetings: Greeting[]
+}
+
+// Locandina di auguri a tutto schermo nella home (Immacolata, Natale, Capodanno...).
+// Compare solo tra `from` e `until` (ora di Roma) e sparisce da sola dopo
+// `until`, anche a pagina già aperta. Il visitatore la chiude con la X o con
+// "Entra nel sito" e per il resto della visita non ricompare.
+// Le immagini devono GIÀ esistere in public/ (un agente non può aggiungerle).
+export interface Greeting {
+  id: string
+  imageDesktop: string // quadrata, es. "/auguri/immacolata-2026.jpg"
+  imageMobile: string // verticale 9:16, per i telefoni
+  alt: string // il testo scritto nella locandina, per chi non vede l'immagine
+  from: string // ISO datetime con offset Roma
+  until: string // ISO datetime con offset Roma
+  active: boolean
 }
 
 export interface SiteConfig {
@@ -508,6 +525,17 @@ export const siteConfig: SiteConfig = {
     decorActive: true,
     decorUntil: "2027-01-07T00:00:00+01:00",
     active: true,
+    greetings: [
+      {
+        id: "auguri-immacolata-2026",
+        imageDesktop: "/auguri/immacolata-2026.jpg",
+        imageMobile: "/auguri/immacolata-2026-storia.jpg",
+        alt: "Villa Pensabene · Martedì 8 dicembre · Buona Immacolata! Che sia una giornata piena di gioia, da festeggiare insieme a chi amate. Oggi vi aspettiamo a pranzo e a cena · villapensabene.it · 327 414 6546",
+        from: "2026-12-08T00:00:00+01:00",
+        until: "2026-12-09T00:00:00+01:00",
+        active: true,
+      },
+    ],
     items: [
       {
         id: "immacolata-2026",
