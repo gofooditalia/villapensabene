@@ -305,6 +305,7 @@ export const siteConfig: SiteConfig = {
       { id: "2026-12-21", validFrom: "2026-12-21", validThrough: "2026-12-21", opens: "16:00", closes: "00:00" },
       { id: "2026-12-25", validFrom: "2026-12-25", validThrough: "2026-12-25", opens: "13:00", closes: "00:00" },
       { id: "2026-12-28", validFrom: "2026-12-28", validThrough: "2026-12-28", opens: "16:00", closes: "00:00" },
+      { id: "2027-01-01", validFrom: "2027-01-01", validThrough: "2027-01-01", opens: "13:00", closes: "00:00" },
     ],
     notices: [
       {
@@ -322,11 +323,12 @@ export const siteConfig: SiteConfig = {
         until: "2026-12-08T15:00:00+01:00",
       },
       {
-        id: "2026-12-25-natale",
-        title: "Venerdì 25 dicembre · Pranzo di Natale 🎄",
+        // Natale e Primo dell'Anno insieme (stessi prezzi): tre avvisi impilati coprivano i pulsanti sul telefono.
+        id: "2026-12-25-natale-primo-anno",
+        title: "Natale e Primo dell'Anno a pranzo 🎄",
         message:
-          "Il giorno di Natale siamo APERTI a pranzo e a cena. A pranzo il Menu di Natale: Menu di Pesce 55€ · Menu di Carne 50€, bevande incluse · Menu Bambini 25€ con area giochi custodita. Prenota il tuo tavolo!",
-        until: "2026-12-25T15:00:00+01:00",
+          "Venerdì 25 dicembre e venerdì 1 gennaio siamo APERTI a pranzo (a Natale anche a cena): Menu di Pesce 55€ · Menu di Carne 50€, bevande incluse · Menu Bambini 25€ con area giochi custodita. Prenota il tuo tavolo!",
+        until: "2027-01-01T15:00:00+01:00",
       },
       {
         id: "2026-12-lunedi-aperti",
@@ -785,14 +787,95 @@ export const siteConfig: SiteConfig = {
       {
         id: "capodanno-2027",
         emoji: "🎆",
-        title: "Pranzo di Capodanno",
+        title: "Pranzo del Primo dell'Anno",
         dateLabel: "Venerdì 1 Gennaio · a pranzo",
         date: "2027-01-01",
         startTime: "13:00",
         endTime: "17:30",
-        description: "Il primo pranzo dell'anno, per iniziare il 2027 con gusto.",
-        menus: [],
-        comingSoonText: "Menu in arrivo nei prossimi giorni. Contattaci per informazioni e per prenotare in anticipo.",
+        description:
+          "Il primo pranzo dell'anno? Facciamolo insieme! Bollicine di benvenuto, due percorsi completi di pesce o di carne e, per i più piccoli, l'area giochi riscaldata con la nostra Claudia.",
+        menus: [
+          {
+            id: "capodanno-2027-pesce",
+            title: "Menù di Pesce",
+            price: "55€",
+            courses: [
+              {
+                label: "Benvenuto",
+                items: ["Bollicine con Supplì al Nero di Seppia, Stracciatella e Chips di Patate Fresche"],
+              },
+              {
+                label: "Antipasti",
+                items: [
+                  "Involtino di Melanzana con ripieno alla Lido",
+                  "Carpaccio di Polpo con Rucola e Datterino",
+                  "Tartare di Salmone e Gambero con Frutta Esotica e Pepe Rosa",
+                  "Polpettina di Zucca Rossa e Scampi",
+                ],
+              },
+              {
+                label: "Primi",
+                items: [
+                  "Timballino di Riso Carnaroli all'Aragostella con colata di Nero di Seppia",
+                  "Paccheri Freschi con Pesto di Basilico, Tonno Rosso, Datterino e Granella di Nocciole Tostate",
+                ],
+              },
+              {
+                label: "Secondo",
+                items: ["Trancio di Ricciola con Patata Duchessa aromatizzata al Salmone e Salvia"],
+              },
+              { label: "Dolce", items: ["Mousse ai Frutti Rossi con Cioccolato Bianco"] },
+            ],
+          },
+          {
+            id: "capodanno-2027-carne",
+            title: "Menù di Carne",
+            price: "50€",
+            courses: [
+              {
+                label: "Benvenuto",
+                items: ["Bollicine con Supplì allo Zafferano e Parmigiano e Chips di Patate Fresche"],
+              },
+              {
+                label: "Antipasti",
+                items: [
+                  "Millefoglie di Verdure",
+                  "Tortino di Patate con cuore di Asiago, Speck e Noci",
+                  "Cubo di Tuma Madonita panata al Panko",
+                  "Rollatina di Prosciutto Crudo di Parma con Mascarpone al Pistacchio",
+                  "Cardo in Pastella alla Birra",
+                ],
+              },
+              {
+                label: "Primi",
+                items: [
+                  "Riso Carnaroli alla Milanese con Ossobuco, Zafferano e Parmigiano",
+                  "Pacchero Fresco con Ragù di Cinghiale in bianco e Funghi Porcini",
+                ],
+              },
+              {
+                label: "Secondo",
+                items: [
+                  "Rollata di Tacchino con Erbette e Lardo di Colonnata",
+                  "Patate al Forno gratinate al Parmigiano",
+                ],
+              },
+              { label: "Dolce", items: ["Mousse ai Frutti Rossi con Cioccolato Bianco"] },
+            ],
+          },
+          {
+            id: "capodanno-2027-bambini",
+            title: "Menù Bambini",
+            price: "25€",
+            courses: [
+              { label: "Menù", items: ["Lasagna Classica", "Cotoletta di Pollo e Patatine", "Dolce", "Acqua e Coca-Cola"] },
+              { label: "Incluso", items: ["Ingresso in Area Giochi riscaldata e custodita da Claudia"] },
+            ],
+          },
+        ],
+        drinksNote: "Prezzi a persona. Bevande incluse: Acqua, Coca-Cola e Vino Cantine Mokarta",
+        reservationValue: "Pranzo del Primo dell'Anno (1 gennaio)",
+        reservationTimes: ["13:00"],
         hideAfter: "2027-01-01T17:30:00+01:00",
         active: true,
       },
@@ -1052,6 +1135,7 @@ export const siteConfig: SiteConfig = {
     { value: "Pranzo dell'Immacolata (8 dicembre)", label: "🎄 Pranzo dell'Immacolata — Martedì 8 dicembre", relatedPromoId: "immacolata-2026" },
     { value: "Pranzo di Natale (25 dicembre)", label: "🎄 Pranzo di Natale — Venerdì 25 dicembre", relatedPromoId: "natale-2026" },
     { value: "Cenone di San Silvestro", label: "🥂 Cenone di San Silvestro (31 Dicembre)", relatedPromoId: "veglione-2026" },
+    { value: "Pranzo del Primo dell'Anno (1 gennaio)", label: "🎆 Pranzo del Primo dell'Anno — Venerdì 1 gennaio", relatedPromoId: "capodanno-2027" },
     { value: "Compleanno Bimbi nel Gazebo", label: "🎂 Compleanno Bimbi nel Gazebo", relatedPromoId: "compleanni-gazebo" },
     { value: "Cena / Menù alla Carta", label: "Cena / Menù alla Carta" },
     { value: "Giro Pizza", label: "Giro Pizza", relatedPromoId: "giro-pizza" },
